@@ -14,6 +14,8 @@ Install Java from [Oracle website](https://www.oracle.com/java/index.html).
 
 [Leiningen](http://leiningen.org/) is a popular build tool for Clojure.
 
+Leiningen is similar to Maven and Gradle. It automatically resolves dependent libraries and classpath according to the project configuration. You do not have to install Clojure itself.
+
 Install Leiningen according to [the official instruction](http://leiningen.org/#install).
 
 # Getting started
