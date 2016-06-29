@@ -255,7 +255,7 @@ Options:
 
 `view` prints contents of SAM/BAM, which is equivalent of `samtools view`.
 
-```bash
+```console
 $ cljam view --header resources/test.sam
 @SQ     SN:ref  LN:45
 @SQ     SN:ref2 LN:40
