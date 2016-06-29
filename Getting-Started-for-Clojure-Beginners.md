@@ -1,6 +1,6 @@
 # Requirements
 
-- Java (1.6 or greater)
+- Java (1.7 or greater)
 - Leiningen (2.0 or greater)
 - Unix environment\*
 
@@ -8,7 +8,7 @@
 
 ## Java
 
-Install Java from [Oracle website](https://www.oracle.com/java/index.html).
+Install Java from [Oracle website](https://www.oracle.com/java/index.html), [OpenJDK website](http://openjdk.java.net/), or package manager.
 
 ## Leiningen
 
