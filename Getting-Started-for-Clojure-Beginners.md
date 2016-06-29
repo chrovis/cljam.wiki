@@ -197,7 +197,7 @@ user=> (with-open [r (reader "resources/test.sorted.bam" :ignore-index false)]
 (0 0 0 0 0 0 0 1 1 3 3 3 3 3 3 2 3 3 3 2 2 2 2 1 1 1 1 1 1 2)
 ```
 
-`pileup` requires the BAI so that you need create it beforehand.
+`pileup` requires the BAI so that you need to create it beforehand.
 
 # Command-line interface
 
@@ -214,4 +214,72 @@ Place `cljam` on your `$PATH` where your shell can find it (e.g. `~/bin`).
 
 ## Usage
 
-TODO
+`cljam` has some sub-commands similar to SAMtools. Use `--help` option to print all sub-commands and their descriptions.
+
+```console
+$ cljam --help
+Usage: cljam {view,convert,sort,index,pileup,faidx,dict} ...
+
+ Options                Default  Desc
+ -------                -------  ----
+ -h, --no-help, --help  false    Show help
+
+ Command    Desc
+ -------    ----
+ view       Extract/print all or sub alignments in SAM or BAM format.
+ convert    Convert SAM to BAM or BAM to SAM.
+ normalize  Normalize references of alignments
+ sort       Sort alignments by leftmost coordinates.
+ index      Index sorted alignment for fast random access.
+ pileup     Generate pileup for the BAM file.
+ faidx      Index reference sequence in the FASTA format.
+ dict       Create a FASTA sequence dictionary file.
+ level      Add level of alignments.
+```
+
+`cljam [sub-command] --help` shows help with each sub-command.
+
+```console
+$ cljam view --help
+Extract/print all or sub alignments in SAM or BAM format.
+
+Usage: cljam view [--header] [-f FORMAT] <in.bam|sam>
+
+Options:
+      --header               Include header
+  -f, --format FORMAT  auto  Input file format <auto|sam|bam>
+  -h, --help                 Print help
+```
+
+### view
+
+`view` prints contents of SAM/BAM, which is equivalent of `samtools view`.
+
+```bash
+$ cljam view --header resources/test.sam
+@SQ     SN:ref  LN:45
+@SQ     SN:ref2 LN:40
+r003    16      ref     29      30      6H5M    *       0       0       TAGGC   *
+r001    163     ref     7       30      8M4I4M1D3M      =       37      39      TTAGATAAAGAGGATACTG     *       XX:B:S,12561,2,20,112
+r002    0       ref     9       30      1S2I6M1P1I1P1I4M2I      *       0       0       AAAAGATAAGGGATAAA       *
+r003    0       ref     9       30      5H6M    *       0       0       AGCTAA  *
+x3      0       ref2    6       30      9M4I13M *       0       0       TTATAAAACAAATAATTAAGTCTACA      ??????????????????????????
+r004    0       ref     16      30      6M14N1I5M       *       0       0       ATAGCTCTCAGC    *
+r001    83      ref     37      30      9M      =       7       -39     CAGCGCCAT       *
+x1      0       ref2    1       30      20M     *       0       0       AGGTTTTATAAAACAAATAA    ????????????????????
+x2      0       ref2    2       30      21M     *       0       0       GGTTTTATAAAACAAATAATT   ?????????????????????
+x4      0       ref2    10      30      25M     *       0       0       CAAATAATTAAGTCTACAGAGCAAC       ?????????????????????????
+x6      0       ref2    14      30      23M     *       0       0       TAATTAAGTCTACAGAGCAACTA ???????????????????????
+x5      0       ref2    12      30      24M     *       0       0       AATAATTAAGTCTACAGAGCAACT        ????????????????????????
+```
+
+### convert
+
+`convert` command converts SAM into BAM or BAM into SAM.
+
+```bash
+$ cljam convert resources/test.sam /tmp/test.converted.bam
+$ cljam convert resources/test.bam /tmp/test.converted.sam
+```
+
+Read `--help` for more information and detail of other sub-commands.
