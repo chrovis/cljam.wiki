@@ -1,3 +1,7 @@
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Command-line interface](#command-line-interface)
+
 # Requirements
 
 - Java (1.7 or greater)
