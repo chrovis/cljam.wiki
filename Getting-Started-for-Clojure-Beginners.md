@@ -24,7 +24,7 @@ Install Leiningen according to [the official instruction](http://leiningen.org/#
 
 First, create a new Leiningen project with `lein new` command.
 
-```bash
+```console
 $ lein new cljam-start
 $ cd cljam-start
 ```
@@ -65,7 +65,7 @@ Then add `cljam` dependency to the project configuration in `project.clj`.
 
 Leiningen automatically downloads Clojure, cljam, and other dependent libraries. Execute `lein deps`.
 
-```bash
+```console
 $ lein deps
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.pom from central
 Retrieving org/sonatype/oss/oss-parent/7/oss-parent-7.pom from central
@@ -85,7 +85,7 @@ Retrieving potemkin/potemkin/0.4.1/potemkin-0.4.1.jar from clojars
 
 Downloads example SAM/BAM files (`test.sam` and `test.bam`) into `resources/` directory.
 
-```bash
+```console
 $ wget https://raw.githubusercontent.com/chrovis/cljam/master/test-resources/test.sam -O resources/test.sam
 $ wget https://raw.githubusercontent.com/chrovis/cljam/master/test-resources/test.bam -O resources/test.bam
 ```
@@ -96,7 +96,7 @@ Clojure provides an interactive shell that is called REPL. In REPL, you can try 
 
 `lein repl` launches REPL in Leiningen project, which resolves dependencies.
 
-```bash
+```console
 $ lein repl
 nREPL server started on port 49451 on host 127.0.0.1 - nrepl://127.0.0.1:49451
 REPL-y 0.3.7, nREPL 0.2.12
@@ -157,7 +157,7 @@ nil
 
 The above code creates a sorted BAM file (`test.sorted.bam`).
 
-```bash
+```console
 $ ls resources
 test.bam  test.sam  test.sorted.bam
 ```
@@ -177,7 +177,7 @@ nil
 
 The index file (`test.sorted.bam.bai`) has generated.
 
-```bash
+```console
 $ ls resources
 test.bam  test.sam  test.sorted.bam  test.sorted.bam.bai
 ```
@@ -194,3 +194,20 @@ user=> (with-open [r (reader "resources/test.sorted.bam" :ignore-index false)]
 ```
 
 `pileup` requires the BAI so that you need create it beforehand.
+
+# Command-line interface
+
+cljam provides a command-line interface to check its features quickly.
+
+## Installation
+
+```console
+$ wget https://github.com/chrovis/cljam/releases/download/0.1.4/cljam
+$ chmod +x cljam
+```
+
+Place `cljam` on your `$PATH` where your shell can find it (e.g. `~/bin`).
+
+## Usage
+
+TODO
