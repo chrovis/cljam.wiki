@@ -1,2 +1,3 @@
-- [Getting Started for Clojure Beginners](https://github.com/chrovis/cljam/wiki/Getting-Started-for-Clojure-Beginners)
-- [API Reference](http://chrovis.github.io/cljam)
+- [Getting Started for Clojure Beginners](/chrovis/cljam/wiki/Getting-Started-for-Clojure-Beginners)
+- [API Reference](http://chrovis.github.io/cljam/docs)
+- [Annotated Source Code](http://chrovis.github.io/cljam/literate)
