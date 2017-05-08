@@ -63,7 +63,7 @@ Then add `cljam` dependency to the project configuration in `project.clj`.
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.8.0"]
-                 [cljam "0.2.1"]) ; <- Add this line
+                 [cljam "0.3.0"]) ; <- Add this line
 ```
 
 
@@ -73,14 +73,14 @@ Leiningen automatically downloads Clojure, cljam, and other dependent libraries.
 $ lein deps
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.pom from central
 Retrieving org/sonatype/oss/oss-parent/7/oss-parent-7.pom from central
-Retrieving cljam/cljam/0.2.1/cljam-0.2.1.pom from clojars
+Retrieving cljam/cljam/0.3.0/cljam-0.3.0.pom from clojars
   ...
 Retrieving org/clojure/tools.logging/0.3.1/tools.logging-0.3.1.jar from central
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.jar from central
 Retrieving org/clojure/tools.cli/0.3.5/tools.cli-0.3.5.jar from central
   ...
 Retrieving org/clojure/tools.nrepl/0.2.12/tools.nrepl-0.2.12.jar from central
-Retrieving cljam/cljam/0.2.1/cljam-0.2.1.jar from clojars
+Retrieving cljam/cljam/0.3.0/cljam-0.3.0.jar from clojars
 Retrieving me/raynes/fs/1.4.6/fs-1.4.6.jar from clojars
   ...
 ```
@@ -206,7 +206,7 @@ cljam provides a command-line interface to check its features quickly.
 ## Installation
 
 ```console
-$ wget https://github.com/chrovis/cljam/releases/download/0.2.1/cljam
+$ wget https://github.com/chrovis/cljam/releases/download/0.3.0/cljam
 $ chmod +x cljam
 ```
 
