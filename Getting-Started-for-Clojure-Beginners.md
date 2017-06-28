@@ -63,7 +63,7 @@ Then add `cljam` dependency to the project configuration in `project.clj`.
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.8.0"]
-                 [cljam "0.3.1"]) ; <- Add this line
+                 [cljam "0.4.0"]) ; <- Add this line
 ```
 
 
@@ -73,14 +73,14 @@ Leiningen automatically downloads Clojure, cljam, and other dependent libraries.
 $ lein deps
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.pom from central
 Retrieving org/sonatype/oss/oss-parent/7/oss-parent-7.pom from central
-Retrieving cljam/cljam/0.3.1/cljam-0.3.1.pom from clojars
+Retrieving cljam/cljam/0.4.0/cljam-0.4.0.pom from clojars
   ...
 Retrieving org/clojure/tools.logging/0.3.1/tools.logging-0.3.1.jar from central
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.jar from central
 Retrieving org/clojure/tools.cli/0.3.5/tools.cli-0.3.5.jar from central
   ...
 Retrieving org/clojure/tools.nrepl/0.2.12/tools.nrepl-0.2.12.jar from central
-Retrieving cljam/cljam/0.3.1/cljam-0.3.1.jar from clojars
+Retrieving cljam/cljam/0.4.0/cljam-0.4.0.jar from clojars
 Retrieving me/raynes/fs/1.4.6/fs-1.4.6.jar from clojars
   ...
 ```
@@ -121,23 +121,22 @@ user=>
 `require` loads the specified namespaces into the current namespace.
 
 ```clojure
-user=> (require '[cljam.core :refer [reader]]
-                '[cljam.io :as io])
+user=> (require '[cljam.io.sam :as sam])
 ```
 
 Opens `test.sam` with `reader` and reads its header information.
 
 ```clojure
-user=> (with-open [r (reader "resources/test.sam")]
-         (io/read-header r))
+user=> (with-open [r (sam/reader "resources/test.sam")]
+         (sam/read-header r))
 {:SQ [{:SN "ref", :LN 45} {:SN "ref2", :LN 40}]}
 ```
 
 To read alignments,
 
 ```clojure
-user=> (with-open [r (reader "resources/test.sam")]
-         (doall (take 5 (io/read-alignments r))))
+user=> (with-open [r (sam/reader "resources/test.sam")]
+         (doall (take 5 (sam/read-alignments r))))
 ({:pnext 0, :tlen 0, :flag 16, :pos 29, :qname "r003", :rname "ref", :mapq 30, :qual "*", :options [], :rnext "*", :seq "TAGGC", :cigar "6H5M"}
  {:pnext 37, :tlen 39, :flag 163, :pos 7, :qname "r001", :rname "ref", :mapq 30, :qual "*", :options [{:XX {:type "B", :value "S,12561,2,20,112"}}], :rnext "=", :seq "TTAGATAAAGAGGATACTG", :cigar "8M4I4M1D3M"}
  {:pnext 0, :tlen 0, :flag 0, :pos 9, :qname "r002", :rname "ref", :mapq 30, :qual "*", :options [], :rnext "*", :seq "AAAAGATAAGGGATAAA", :cigar "1S2I6M1P1I1P1I4M2I"}
@@ -151,10 +150,10 @@ user=> (with-open [r (reader "resources/test.sam")]
 
 
 ```clojure
-user=> (require '[cljam.core :refer [reader writer]]
-                '[cljam.sorter :as sorter])
-user=> (with-open [r (reader "resources/test.bam")
-                   w (writer "resources/test.sorted.bam")]
+user=> (require '[cljam.io.sam :as sam]
+                '[cljam.algo.sorter :as sorter])
+user=> (with-open [r (sam/reader "resources/test.bam")
+                   w (sam/writer "resources/test.sorted.bam")]
          (sorter/sort-by-pos r w))
 nil
 ```
@@ -173,7 +172,7 @@ test.bam  test.sam  test.sorted.bam
 To create a BAM index (BAI),
 
 ```clojure
-user=> (require '[cljam.bam-indexer :as bai])
+user=> (require '[cljam.algo.bam-indexer :as bai])
 user=> (bai/create-index "resources/test.sorted.bam"
                          "resources/test.sorted.bam.bai")
 nil
@@ -191,9 +190,9 @@ test.bam  test.sam  test.sorted.bam  test.sorted.bam.bai
 `cljam.pileup/pileup` calculates a simple pileup and returns it as a lazy sequence.
 
 ```clojure
-user=> (require '[cljam.pileup :as plp])
-user=> (with-open [r (reader "resources/test.sorted.bam" :ignore-index false)]
-         (take 30 (plp/pileup r "ref" nil)))
+user=> (require '[cljam.algo.pileup :as plp])
+user=> (with-open [r (sam/reader "resources/test.sorted.bam" :ignore-index false)]
+         (plp/pileup r {:chr "ref" :start 1 :end 30}))
 (0 0 0 0 0 0 0 1 1 3 3 3 3 3 3 2 3 3 3 2 2 2 2 1 1 1 1 1 1 2)
 ```
 
@@ -206,7 +205,7 @@ cljam provides a command-line interface to check its features quickly.
 ## Installation
 
 ```console
-$ wget https://github.com/chrovis/cljam/releases/download/0.3.1/cljam
+$ wget https://github.com/chrovis/cljam/releases/download/0.4.0/cljam
 $ chmod +x cljam
 ```
 
@@ -218,7 +217,7 @@ Place `cljam` on your `$PATH` where your shell can find it (e.g. `~/bin`).
 
 ```console
 $ cljam --help
-Usage: cljam {view,convert,sort,index,pileup,faidx,dict} ...
+Usage: cljam {view,convert,normalize,sort,index,pileup,faidx,dict,level,version} ...
 
  Options                Default  Desc
  -------                -------  ----
@@ -228,13 +227,14 @@ Usage: cljam {view,convert,sort,index,pileup,faidx,dict} ...
  -------    ----
  view       Extract/print all or sub alignments in SAM or BAM format.
  convert    Convert SAM to BAM or BAM to SAM.
- normalize  Normalize references of alignments
+ normalize  Normalize references of alignments.
  sort       Sort alignments by leftmost coordinates.
  index      Index sorted alignment for fast random access.
  pileup     Generate pileup for the BAM file.
  faidx      Index reference sequence in the FASTA format.
  dict       Create a FASTA sequence dictionary file.
  level      Add level of alignments.
+ version    Print version number.
 ```
 
 `cljam [sub-command] --help` shows help with each sub-command.
