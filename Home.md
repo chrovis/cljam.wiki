@@ -1,3 +1,4 @@
 - [Getting Started for Clojure Beginners](/chrovis/cljam/wiki/Getting-Started-for-Clojure-Beginners)
+- [Command-line tool](/chrovis/cljam/wiki/Command-line-tool)
 - [API Reference](http://chrovis.github.io/cljam/docs)
 - [Annotated Source Code](http://chrovis.github.io/cljam/literate)
