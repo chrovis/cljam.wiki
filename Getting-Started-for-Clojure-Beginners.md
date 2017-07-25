@@ -146,7 +146,7 @@ user=> (with-open [r (sam/reader "resources/test.sam")]
 
 ### Sorting SAM/BAM
 
-`cljam.sorter` provides sorting functions.
+`cljam.algo.sorter` provides sorting functions.
 
 
 ```clojure
@@ -165,7 +165,8 @@ $ ls resources
 test.bam  test.sam  test.sorted.bam
 ```
 
-`cljam.sorter/sort-by-pos` accepts reader and writer as arguments. In this case, reader is the source BAM, and writer is the sorted BAM that will be created.
+`cljam.algo.sorter/sort-by-pos` accepts reader and writer as arguments. In this
+case, reader is the source BAM and writer is the sorted BAM that will be created.
 
 ### Indexing BAM
 
@@ -187,7 +188,7 @@ test.bam  test.sam  test.sorted.bam  test.sorted.bam.bai
 
 ### Pileup
 
-`cljam.pileup/pileup` calculates a simple pileup and returns it as a lazy sequence.
+`cljam.algo.pileup/pileup` calculates a simple pileup and returns it as a lazy sequence.
 
 ```clojure
 user=> (require '[cljam.algo.pileup :as plp])
