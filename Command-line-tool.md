@@ -5,7 +5,7 @@ A command-line interface is provided to check the features quickly.
 ## Downloading executable:
 
 ```console
-$ curl -sSLO https://github.com/chrovis/cljam/releases/download/0.4.0/cljam
+$ curl -sSLO https://github.com/chrovis/cljam/releases/download/0.4.1/cljam
 $ chmod +x cljam
 ```
 
