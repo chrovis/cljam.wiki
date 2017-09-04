@@ -188,12 +188,12 @@ test.bam  test.sam  test.sorted.bam  test.sorted.bam.bai
 
 ### Pileup
 
-`cljam.algo.pileup/pileup` calculates a simple pileup and returns it as a lazy sequence.
+`cljam.algo.depth/depth` calculates a simple pileup and returns it as a lazy sequence.
 
 ```clojure
-user=> (require '[cljam.algo.pileup :as plp])
-user=> (with-open [r (sam/reader "resources/test.sorted.bam" :ignore-index false)]
-         (plp/pileup r {:chr "ref" :start 1 :end 30}))
+user=> (require '[cljam.algo.depth :as depth])
+user=> (with-open [r (sam/reader "resources/test.sorted.bam")]
+         (depth/depth r {:chr "ref" :start 1 :end 30}))
 (0 0 0 0 0 0 0 1 1 3 3 3 3 3 3 2 3 3 3 2 2 2 2 1 1 1 1 1 1 2)
 ```
 
@@ -283,4 +283,4 @@ $ cljam convert resources/test.sam /tmp/test.converted.bam
 $ cljam convert resources/test.bam /tmp/test.converted.sam
 ```
 
-Read `--help` for more information and detail of other sub-commands.
+See [command-line tool manual](https://github.com/chrovis/cljam/wiki/Command-line-tool) for more information.
