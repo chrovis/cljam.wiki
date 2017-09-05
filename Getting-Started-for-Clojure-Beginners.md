@@ -63,7 +63,7 @@ Then add `cljam` dependency to the project configuration in `project.clj`.
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.8.0"]
-                 [cljam "0.4.1"]) ; <- Add this line
+                 [cljam "0.5.0"]) ; <- Add this line
 ```
 
 
@@ -73,14 +73,14 @@ Leiningen automatically downloads Clojure, cljam, and other dependent libraries.
 $ lein deps
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.pom from central
 Retrieving org/sonatype/oss/oss-parent/7/oss-parent-7.pom from central
-Retrieving cljam/cljam/0.4.1/cljam-0.4.1.pom from clojars
+Retrieving cljam/cljam/0.5.0/cljam-0.5.0.pom from clojars
   ...
 Retrieving org/clojure/tools.logging/0.3.1/tools.logging-0.3.1.jar from central
 Retrieving org/clojure/clojure/1.8.0/clojure-1.8.0.jar from central
 Retrieving org/clojure/tools.cli/0.3.5/tools.cli-0.3.5.jar from central
   ...
 Retrieving org/clojure/tools.nrepl/0.2.12/tools.nrepl-0.2.12.jar from central
-Retrieving cljam/cljam/0.4.1/cljam-0.4.1.jar from clojars
+Retrieving cljam/cljam/0.5.0/cljam-0.5.0.jar from clojars
 Retrieving me/raynes/fs/1.4.6/fs-1.4.6.jar from clojars
   ...
 ```
@@ -137,11 +137,11 @@ To read alignments,
 ```clojure
 user=> (with-open [r (sam/reader "resources/test.sam")]
          (doall (take 5 (sam/read-alignments r))))
-({:pnext 0, :tlen 0, :flag 16, :pos 29, :qname "r003", :rname "ref", :mapq 30, :qual "*", :options [], :rnext "*", :seq "TAGGC", :cigar "6H5M"}
- {:pnext 37, :tlen 39, :flag 163, :pos 7, :qname "r001", :rname "ref", :mapq 30, :qual "*", :options [{:XX {:type "B", :value "S,12561,2,20,112"}}], :rnext "=", :seq "TTAGATAAAGAGGATACTG", :cigar "8M4I4M1D3M"}
- {:pnext 0, :tlen 0, :flag 0, :pos 9, :qname "r002", :rname "ref", :mapq 30, :qual "*", :options [], :rnext "*", :seq "AAAAGATAAGGGATAAA", :cigar "1S2I6M1P1I1P1I4M2I"}
- {:pnext 0, :tlen 0, :flag 0, :pos 9, :qname "r003", :rname "ref", :mapq 30, :qual "*", :options [], :rnext "*", :seq "AGCTAA", :cigar "5H6M"}
- {:pnext 0, :tlen 0, :flag 0, :pos 6, :qname "x3", :rname "ref2", :mapq 30, :qual "??????????????????????????", :options [], :rnext "*", :seq "TTATAAAACAAATAATTAAGTCTACA", :cigar "9M4I13M"})
+(#cljam.io.protocols.SAMAlignment{:qname r003, :flag 16, :rname ref, :pos 29, :end 33, :mapq 30, :cigar 6H5M, :rnext *, :pnext 0, :tlen 0, :seq TAGGC, :qual *, :options []}
+ #cljam.io.protocols.SAMAlignment{:qname r001, :flag 163, :rname ref, :pos 7, :end 22, :mapq 30, :cigar 8M4I4M1D3M, :rnext =, :pnext 37, :tlen 39, :seq TTAGATAAAGAGGATACTG, :qual *, :options [{:XX {:type B, :value S,12561,2,20,112}}]}
+ #cljam.io.protocols.SAMAlignment{:qname r002, :flag 0, :rname ref, :pos 9, :end 18, :mapq 30, :cigar 1S2I6M1P1I1P1I4M2I, :rnext *, :pnext 0, :tlen 0, :seq AAAAGATAAGGGATAAA, :qual *, :options []}
+ #cljam.io.protocols.SAMAlignment{:qname r003, :flag 0, :rname ref, :pos 9, :end 14, :mapq 30, :cigar 5H6M, :rnext *, :pnext 0, :tlen 0, :seq AGCTAA, :qual *, :options []}
+ #cljam.io.protocols.SAMAlignment{:qname x3, :flag 0, :rname ref2, :pos 6, :end 27, :mapq 30, :cigar 9M4I13M, :rnext *, :pnext 0, :tlen 0, :seq TTATAAAACAAATAATTAAGTCTACA, :qual ??????????????????????????, :options []})
 ```
 
 ### Sorting SAM/BAM
@@ -206,7 +206,7 @@ cljam provides a command-line interface to check its features quickly.
 ## Installation
 
 ```console
-$ wget https://github.com/chrovis/cljam/releases/download/0.4.1/cljam
+$ wget https://github.com/chrovis/cljam/releases/download/0.5.0/cljam
 $ chmod +x cljam
 ```
 
