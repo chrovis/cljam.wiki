@@ -5,7 +5,7 @@ A command-line interface is provided to check the features quickly.
 ## Downloading executable:
 
 ```console
-$ curl -sSLO https://github.com/chrovis/cljam/releases/download/0.5.0/cljam
+$ curl -sSLO https://github.com/chrovis/cljam/releases/download/0.5.1/cljam
 $ chmod +x cljam
 ```
 
@@ -22,7 +22,7 @@ $ brew install xcoo/formulae/cljam
 `lein bin` creates standalone console executable into `target` directory.
 
 ```console
-$ lein with-profile +1.8 bin
+$ lein bin
 ```
 
 Copy the executable `cljam` somewhere in your `$PATH` (e.g. `~/bin`).
@@ -45,7 +45,7 @@ Usage: cljam {view,convert,normalize,sort,index,pileup,faidx,dict,level,version}
  Command    Desc
  -------    ----
  view       Extract/print all or sub alignments in SAM or BAM format.
- convert    Convert SAM to BAM or BAM to SAM.
+ convert    Convert file format based on the file extension.
  normalize  Normalize references of alignments.
  sort       Sort alignments by leftmost coordinates.
  index      Index sorted alignment for fast random access.
@@ -62,11 +62,12 @@ Usage: cljam {view,convert,normalize,sort,index,pileup,faidx,dict,level,version}
 $ cljam view --help
 Extract/print all or sub alignments in SAM or BAM format.
 
-Usage: cljam view [--header] [-f FORMAT] <in.bam|sam>
+Usage: cljam view [--header] [-f FORMAT] [-r REGION] <in.bam|sam>
 
 Options:
       --header               Include header
   -f, --format FORMAT  auto  Input file format <auto|sam|bam>
+  -r, --region REGION        Only print in region (e.g. chr6:1000-2000)
   -h, --help                 Print help
 ```
 
@@ -272,5 +273,5 @@ x6      0       ref2    14      30      23M     *       0       0       TAATTAAG
 
 ```console
 $ cljam version
-0.5.0
+0.5.1
 ```
