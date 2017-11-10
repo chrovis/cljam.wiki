@@ -63,7 +63,7 @@ Then add `cljam` dependency to the project configuration in `project.clj`.
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.8.0"]
-                 [cljam "0.5.0"]) ; <- Add this line
+                 [cljam "0.5.1"]) ; <- Add this line
 ```
 
 
@@ -227,7 +227,7 @@ Usage: cljam {view,convert,normalize,sort,index,pileup,faidx,dict,level,version}
  Command    Desc
  -------    ----
  view       Extract/print all or sub alignments in SAM or BAM format.
- convert    Convert SAM to BAM or BAM to SAM.
+ convert    Convert file format based on the file extension.
  normalize  Normalize references of alignments.
  sort       Sort alignments by leftmost coordinates.
  index      Index sorted alignment for fast random access.
@@ -244,11 +244,12 @@ Usage: cljam {view,convert,normalize,sort,index,pileup,faidx,dict,level,version}
 $ cljam view --help
 Extract/print all or sub alignments in SAM or BAM format.
 
-Usage: cljam view [--header] [-f FORMAT] <in.bam|sam>
+Usage: cljam view [--header] [-f FORMAT][-r REGION] <in.bam|sam>
 
 Options:
       --header               Include header
   -f, --format FORMAT  auto  Input file format <auto|sam|bam>
+  -r, --region REGION        Only print in region (e.g. chr6:1000-2000)
   -h, --help                 Print help
 ```
 
