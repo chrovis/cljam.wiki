@@ -4,7 +4,7 @@
 
 # Requirements
 
-- Java (1.7 or greater)
+- Java (1.8 or greater)
 - Leiningen (2.0 or greater)
 - Unix environment\*
 
