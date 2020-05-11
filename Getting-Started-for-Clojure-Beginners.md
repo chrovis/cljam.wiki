@@ -90,8 +90,8 @@ Retrieving me/raynes/fs/1.4.6/fs-1.4.6.jar from clojars
 Downloads example SAM/BAM files (`test.sam` and `test.bam`) into `resources/` directory.
 
 ```console
-$ wget https://raw.githubusercontent.com/chrovis/cljam/master/test-resources/test.sam -O resources/test.sam
-$ wget https://raw.githubusercontent.com/chrovis/cljam/master/test-resources/test.bam -O resources/test.bam
+$ wget https://raw.githubusercontent.com/chrovis/cljam/master/test-resources/sam/test.sam -O resources/test.sam
+$ wget https://raw.githubusercontent.com/chrovis/cljam/master/test-resources/bam/test.bam -O resources/test.bam
 ```
 
 ## Try in REPL
