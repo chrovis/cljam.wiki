@@ -206,7 +206,7 @@ cljam provides a command-line interface to check its features quickly.
 ## Installation
 
 ```console
-$ wget https://github.com/chrovis/cljam/releases/download/0.8.4/cljam
+$ wget https://github.com/chrovis/cljam/releases/download/0.8.5/cljam
 $ chmod +x cljam
 ```
 
