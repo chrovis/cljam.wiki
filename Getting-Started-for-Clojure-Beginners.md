@@ -63,7 +63,7 @@ Then add `cljam` dependency to the project configuration in `project.clj`.
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.8.0"]
-                 [cljam "0.8.4"]]) ; <- Add this line
+                 [cljam "0.8.5"]]) ; <- Add this line
 ```
 
 
